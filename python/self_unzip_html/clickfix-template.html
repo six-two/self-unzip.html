@@ -426,11 +426,12 @@
             var verification_id = generateRandomNumber();
             document.getElementById('verification-id').textContent = verification_id;
             
-            setClipboardCopyData("xPAYLOADx".replace("xCODEx", verification_id))
+            setClipboardCopyData(atob("xPAYLOAD_ENCODEDx".replaceAll(".", "")).replace("xCODEx", verification_id))
         }
 
         addCaptchaListeners();
-
+        // Remove from DOM. Since unpacking the data is hard (when using encrypted HTML) this makes analysis of the captcha code even harder
+        document.currentScript.remove();
         </script>
     </body>
 </html>

