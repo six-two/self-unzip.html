@@ -226,7 +226,7 @@ The rest of the project is under the MIT license, so you can do whatever as long
 
 ## Notable changes
 
-### HEAD
+### Version 0.3.1
 
 - Added `--clickfix` action
 - Added options for specifying output file names and paths for `--copy-base64` and `--copy-text`. Example usage: `--linux-path /tmp/ --mac-path /tmp/ --windows-path C:\\\\Temp\\\\`
