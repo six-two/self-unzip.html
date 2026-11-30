@@ -77,7 +77,7 @@ def get_javascript(args: Any, file_name: str, is_svg: bool) -> str:
         return JS_EVAL
     elif args.replace:
         return JS_REPLACE
-    elif args.clickfix:
+    elif getattr(args, "clickfix", None):
         if file_name:
             # Complex HTML smuggling + clickfix page
             return JS_CLICKFIX_WITH_DRIVEBY_DOWNLOAD.replace("{{NAME}}", escape(file_name))

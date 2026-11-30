@@ -27,7 +27,7 @@ def read_input_file(args) -> tuple[bytes,str]:
     Returns file contents and file name as a tuple
     """
     try:
-        if args.clickfix:
+        if getattr(args, "clickfix", None):
             with open(CLICKFIX_TEMPLATE, "rb") as f:
                 clickfix_html = f.read().decode()
             # Base64 encode the command for slight additional obfuscation and throw in some dots to break automatic base64 detection
